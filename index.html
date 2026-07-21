@@ -1,0 +1,1902 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8"/>
+<meta name="viewport" content="width=device-width,initial-scale=1.0"/>
+<meta name="theme-color" content="#0a0f2e"/>
+<meta name="description" content="FTIAN Study Operating System – Premium Dashboard"/>
+<title>FTIAN Study OS</title>
+<link rel="manifest" href="#"/>
+<link rel="preconnect" href="https://fonts.googleapis.com"/>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&family=JetBrains+Mono:wght@400;600&display=swap" rel="stylesheet"/>
+<style>
+/* ===== RESET & BASE ===== */
+*,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
+:root{
+  --bg1:#050918;--bg2:#0a1628;--bg3:#0d1f3c;
+  --glass:rgba(255,255,255,0.06);--glass2:rgba(255,255,255,0.10);--glass3:rgba(255,255,255,0.14);
+  --border:rgba(255,255,255,0.10);--border2:rgba(255,255,255,0.18);
+  --text1:#ffffff;--text2:#b8c8e8;--text3:#7a90b8;
+  --blue:#3b82f6;--blue2:#60a5fa;--blue3:#93c5fd;
+  --purple:#8b5cf6;--pink:#ec4899;--teal:#14b8a6;
+  --green:#10b981;--orange:#f59e0b;--red:#ef4444;
+  --bio:#3b82f6;--phy:#f59e0b;--chem:#10b981;--bangla:#8b5cf6;--ielts:#ec4899;
+  --radius:16px;--radius2:12px;--radius3:8px;
+  --shadow:0 8px 32px rgba(0,0,0,0.4);--shadow2:0 20px 60px rgba(0,0,0,0.5);
+  --glow:0 0 30px rgba(59,130,246,0.25);--glow2:0 0 20px rgba(139,92,246,0.2);
+  --nav-h:72px;
+  --accent:var(--blue);
+}
+.light-mode{
+  --bg1:#f0f4ff;--bg2:#e8eeff;--bg3:#dde6ff;
+  --glass:rgba(255,255,255,0.7);--glass2:rgba(255,255,255,0.85);--glass3:rgba(255,255,255,0.95);
+  --border:rgba(100,130,220,0.2);--border2:rgba(100,130,220,0.35);
+  --text1:#0a1628;--text2:#3a4f7a;--text3:#6a80aa;
+  --shadow:0 8px 32px rgba(50,100,200,0.12);--shadow2:0 20px 60px rgba(50,100,200,0.18);
+  --glow:0 0 30px rgba(59,130,246,0.15);
+}
+html{scroll-behavior:smooth;font-size:16px}
+body{
+  font-family:'Inter',sans-serif;
+  background:var(--bg1);color:var(--text1);
+  min-height:100vh;overflow-x:hidden;
+  transition:background 0.4s,color 0.4s;
+  padding-bottom:calc(var(--nav-h) + 20px);
+}
+
+/* ===== ANIMATED GRADIENT BACKGROUND ===== */
+.bg-canvas{
+  position:fixed;inset:0;z-index:0;overflow:hidden;pointer-events:none;
+}
+.bg-canvas::before{
+  content:'';position:absolute;inset:0;
+  background:radial-gradient(ellipse 80% 60% at 20% 20%,rgba(59,130,246,0.15) 0%,transparent 60%),
+             radial-gradient(ellipse 60% 80% at 80% 80%,rgba(139,92,246,0.12) 0%,transparent 60%),
+             radial-gradient(ellipse 40% 40% at 60% 30%,rgba(20,184,166,0.08) 0%,transparent 50%),
+             linear-gradient(180deg,var(--bg1) 0%,var(--bg2) 50%,var(--bg3) 100%);
+  animation:bgShift 12s ease-in-out infinite alternate;
+}
+@keyframes bgShift{
+  0%{transform:scale(1) rotate(0deg)}
+  100%{transform:scale(1.05) rotate(2deg)}
+}
+
+/* ===== PARTICLES ===== */
+.particles{position:fixed;inset:0;z-index:0;pointer-events:none}
+.particle{
+  position:absolute;border-radius:50%;
+  background:rgba(255,255,255,0.5);
+  animation:float linear infinite;
+}
+@keyframes float{
+  0%{transform:translateY(100vh) scale(0);opacity:0}
+  10%{opacity:1}
+  90%{opacity:0.6}
+  100%{transform:translateY(-100px) scale(1);opacity:0}
+}
+
+/* ===== LAYOUT ===== */
+.app{position:relative;z-index:1;max-width:768px;margin:0 auto;padding:0 16px}
+
+/* ===== TOP BAR ===== */
+.topbar{
+  display:flex;align-items:center;justify-content:space-between;
+  padding:16px 0 8px;position:sticky;top:0;z-index:100;
+  background:linear-gradient(to bottom,var(--bg1) 70%,transparent);
+  backdrop-filter:blur(0px);
+}
+.topbar-logo{
+  display:flex;align-items:center;gap:10px;
+  font-size:1.25rem;font-weight:800;letter-spacing:-0.5px;
+}
+.logo-icon{
+  width:38px;height:38px;border-radius:12px;
+  background:linear-gradient(135deg,var(--blue),var(--purple));
+  display:flex;align-items:center;justify-content:center;
+  font-size:1.1rem;box-shadow:var(--glow);
+}
+.topbar-actions{display:flex;gap:10px;align-items:center}
+.icon-btn{
+  width:38px;height:38px;border-radius:10px;border:1px solid var(--border);
+  background:var(--glass2);backdrop-filter:blur(12px);
+  display:flex;align-items:center;justify-content:center;cursor:pointer;
+  font-size:1.1rem;transition:all 0.25s;color:var(--text1);
+}
+.icon-btn:hover{background:var(--glass3);border-color:var(--border2);transform:scale(1.08)}
+
+/* ===== BOTTOM NAV ===== */
+.bottom-nav{
+  position:fixed;bottom:0;left:0;right:0;z-index:200;
+  background:rgba(10,15,46,0.85);
+  backdrop-filter:blur(24px) saturate(180%);
+  -webkit-backdrop-filter:blur(24px) saturate(180%);
+  border-top:1px solid var(--border);
+  height:var(--nav-h);
+  display:flex;align-items:center;justify-content:space-around;
+  padding:0 8px;
+}
+.light-mode .bottom-nav{background:rgba(240,244,255,0.9)}
+.nav-item{
+  display:flex;flex-direction:column;align-items:center;gap:4px;
+  cursor:pointer;padding:8px 12px;border-radius:12px;
+  transition:all 0.25s;color:var(--text3);flex:1;max-width:80px;
+}
+.nav-item.active{color:var(--blue)}
+.nav-item.active .nav-icon{
+  background:linear-gradient(135deg,var(--blue),var(--purple));
+  color:#fff;box-shadow:0 4px 16px rgba(59,130,246,0.4);
+}
+.nav-icon{
+  width:44px;height:44px;border-radius:14px;
+  display:flex;align-items:center;justify-content:center;
+  font-size:1.3rem;transition:all 0.3s;
+  background:transparent;
+}
+.nav-item:hover .nav-icon{background:var(--glass3);transform:translateY(-2px)}
+.nav-label{font-size:0.65rem;font-weight:600;letter-spacing:0.02em;white-space:nowrap}
+
+/* ===== PAGES ===== */
+.page{display:none;animation:pageIn 0.4s cubic-bezier(0.4,0,0.2,1)}
+.page.active{display:block}
+@keyframes pageIn{from{opacity:0;transform:translateY(16px)}to{opacity:1;transform:translateY(0)}}
+
+/* ===== GLASS CARD ===== */
+.card{
+  background:var(--glass);border:1px solid var(--border);
+  border-radius:var(--radius);padding:20px;margin:12px 0;
+  backdrop-filter:blur(16px);-webkit-backdrop-filter:blur(16px);
+  box-shadow:var(--shadow);transition:all 0.3s cubic-bezier(0.4,0,0.2,1);
+  position:relative;overflow:hidden;
+}
+.card::before{
+  content:'';position:absolute;inset:0;border-radius:var(--radius);
+  background:linear-gradient(135deg,rgba(255,255,255,0.04) 0%,transparent 60%);
+  pointer-events:none;
+}
+.card:hover{transform:translateY(-4px);box-shadow:var(--shadow2);border-color:var(--border2)}
+
+/* ===== SECTION HEADER ===== */
+.section-header{
+  display:flex;align-items:center;justify-content:space-between;
+  margin:24px 0 12px;
+}
+.section-title{font-size:1.1rem;font-weight:700;color:var(--text1)}
+.section-badge{
+  font-size:0.7rem;font-weight:600;padding:4px 10px;border-radius:20px;
+  background:var(--glass2);border:1px solid var(--border);color:var(--text2);
+}
+
+/* ===== HOME DASHBOARD ===== */
+.clock-widget{
+  background:linear-gradient(135deg,rgba(59,130,246,0.2),rgba(139,92,246,0.15));
+  border:1px solid rgba(59,130,246,0.3);border-radius:var(--radius);
+  padding:24px 20px;margin:8px 0 16px;text-align:center;
+  position:relative;overflow:hidden;
+}
+.clock-widget::after{
+  content:'';position:absolute;top:-50%;right:-30%;
+  width:200px;height:200px;border-radius:50%;
+  background:radial-gradient(circle,rgba(59,130,246,0.15),transparent 70%);
+  pointer-events:none;
+}
+.clock-time{
+  font-size:3.2rem;font-weight:800;letter-spacing:-2px;
+  font-variant-numeric:tabular-nums;
+  background:linear-gradient(135deg,#fff,var(--blue3));
+  -webkit-background-clip:text;-webkit-text-fill-color:transparent;background-clip:text;
+  line-height:1;
+}
+.clock-seconds{font-size:1.6rem;opacity:0.6}
+.clock-date{color:var(--text2);font-size:0.9rem;margin-top:6px;font-weight:500}
+.clock-greeting{
+  font-size:1.3rem;font-weight:700;margin-bottom:4px;
+  background:linear-gradient(135deg,var(--blue2),var(--purple));
+  -webkit-background-clip:text;-webkit-text-fill-color:transparent;background-clip:text;
+}
+
+/* ===== WIDGET GRID ===== */
+.widget-grid{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin:12px 0}
+.widget{
+  background:var(--glass);border:1px solid var(--border);
+  border-radius:var(--radius2);padding:16px;
+  backdrop-filter:blur(16px);transition:all 0.3s;cursor:default;
+  position:relative;overflow:hidden;
+}
+.widget::before{
+  content:'';position:absolute;top:0;right:0;width:60px;height:60px;border-radius:50%;
+  transform:translate(20px,-20px);pointer-events:none;
+}
+.widget-streak::before{background:radial-gradient(circle,rgba(245,158,11,0.25),transparent 70%)}
+.widget-xp::before{background:radial-gradient(circle,rgba(139,92,246,0.25),transparent 70%)}
+.widget-today::before{background:radial-gradient(circle,rgba(20,184,166,0.25),transparent 70%)}
+.widget-pomodoro-quick::before{background:radial-gradient(circle,rgba(236,72,153,0.25),transparent 70%)}
+.widget:hover{transform:translateY(-3px);border-color:var(--border2)}
+.widget-icon{font-size:1.6rem;margin-bottom:8px}
+.widget-value{font-size:1.6rem;font-weight:800;line-height:1.1}
+.widget-label{font-size:0.72rem;color:var(--text3);font-weight:500;margin-top:4px}
+
+/* ===== SUBJECT CARDS ===== */
+.subject-card{
+  display:flex;align-items:center;gap:16px;
+  padding:16px;border-radius:var(--radius2);
+  background:var(--glass);border:1px solid var(--border);
+  transition:all 0.3s;cursor:default;margin:10px 0;
+  backdrop-filter:blur(16px);
+}
+.subject-card:hover{transform:translateX(4px);border-color:var(--border2)}
+.subject-icon{
+  width:50px;height:50px;border-radius:14px;
+  display:flex;align-items:center;justify-content:center;
+  font-size:1.5rem;flex-shrink:0;
+}
+.subject-info{flex:1;min-width:0}
+.subject-name{font-size:1rem;font-weight:700;margin-bottom:2px}
+.subject-time{font-size:0.8rem;color:var(--text3);font-weight:500}
+.subject-card .btn{
+  flex-shrink:0;padding:10px 16px;border-radius:10px;
+  font-size:0.75rem;font-weight:700;letter-spacing:0.05em;
+  text-decoration:none;border:none;cursor:pointer;
+  transition:all 0.3s;position:relative;overflow:hidden;
+  white-space:nowrap;color:#fff;
+}
+.subject-card .btn::after{
+  content:'';position:absolute;inset:0;background:rgba(255,255,255,0);
+  transition:background 0.3s;
+}
+.subject-card .btn:hover::after{background:rgba(255,255,255,0.15)}
+.subject-card .btn:active{transform:scale(0.95)}
+
+/* Ripple */
+.ripple-btn{position:relative;overflow:hidden}
+.ripple-btn .ripple{
+  position:absolute;border-radius:50%;
+  background:rgba(255,255,255,0.3);
+  transform:scale(0);animation:rippleAnim 0.6s linear;
+  pointer-events:none;
+}
+@keyframes rippleAnim{to{transform:scale(4);opacity:0}}
+
+/* ===== WEEKLY TABLE ===== */
+.week-table{width:100%;border-collapse:separate;border-spacing:0 6px}
+.week-table th{
+  padding:10px 12px;text-align:left;
+  font-size:0.72rem;font-weight:700;letter-spacing:0.06em;
+  color:var(--text3);text-transform:uppercase;
+}
+.week-table td{
+  padding:12px;font-size:0.85rem;color:var(--text2);
+  background:var(--glass);border:1px solid var(--border);
+}
+.week-table td:first-child{border-radius:10px 0 0 10px}
+.week-table td:last-child{border-radius:0 10px 10px 0}
+.week-table tr:hover td{background:var(--glass2);color:var(--text1)}
+.day-badge{
+  display:inline-block;padding:3px 8px;border-radius:6px;
+  font-weight:700;font-size:0.75rem;background:var(--glass3);
+  color:var(--text2);
+}
+
+/* ===== IELTS RESOURCES ===== */
+.resource-grid{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin:12px 0}
+@media(max-width:400px){.resource-grid{grid-template-columns:1fr}}
+.resource-card{
+  background:var(--glass);border:1px solid var(--border);
+  border-radius:var(--radius2);padding:14px;
+  transition:all 0.3s;text-decoration:none;display:block;
+  color:inherit;backdrop-filter:blur(16px);
+}
+.resource-card:hover{transform:translateY(-4px);border-color:var(--border2);box-shadow:var(--glow)}
+.resource-icon{font-size:1.4rem;margin-bottom:8px}
+.resource-name{font-size:0.85rem;font-weight:700;color:var(--text1);margin-bottom:3px}
+.resource-desc{font-size:0.72rem;color:var(--text3);line-height:1.4}
+
+/* ===== CALENDAR ===== */
+.cal-header{
+  display:flex;align-items:center;justify-content:space-between;
+  margin-bottom:16px;
+}
+.cal-nav-btn{
+  width:40px;height:40px;border-radius:10px;
+  border:1px solid var(--border);background:var(--glass2);
+  color:var(--text1);font-size:1rem;cursor:pointer;
+  display:flex;align-items:center;justify-content:center;
+  transition:all 0.25s;
+}
+.cal-nav-btn:hover{background:var(--glass3);border-color:var(--border2);transform:scale(1.05)}
+.cal-month-title{font-size:1.1rem;font-weight:700}
+.cal-days-row{
+  display:grid;grid-template-columns:repeat(7,1fr);
+  gap:4px;margin-bottom:6px;
+}
+.cal-day-header{
+  text-align:center;font-size:0.68rem;font-weight:700;
+  color:var(--text3);padding:6px 2px;letter-spacing:0.04em;
+  text-transform:uppercase;
+}
+.cal-grid{display:grid;grid-template-columns:repeat(7,1fr);gap:4px}
+.cal-cell{
+  aspect-ratio:1;border-radius:10px;
+  display:flex;align-items:center;justify-content:center;
+  font-size:0.8rem;font-weight:600;color:var(--text2);
+  background:var(--glass);border:1px solid transparent;
+  cursor:default;transition:all 0.25s;position:relative;
+}
+.cal-cell:hover:not(.empty){
+  background:var(--glass3);border-color:var(--border);
+  transform:scale(1.08);z-index:2;
+}
+.cal-cell.empty{background:transparent;border:none}
+.cal-cell.today{
+  background:linear-gradient(135deg,var(--blue),var(--purple)) !important;
+  color:#fff !important;font-weight:800;
+  box-shadow:0 4px 20px rgba(59,130,246,0.5);
+  animation:todayPulse 2s ease-in-out infinite;
+  border:none !important;
+}
+@keyframes todayPulse{
+  0%,100%{box-shadow:0 4px 20px rgba(59,130,246,0.5)}
+  50%{box-shadow:0 4px 32px rgba(59,130,246,0.8),0 0 20px rgba(139,92,246,0.4)}
+}
+.cal-cell.bio{border-bottom:3px solid var(--bio)}
+.cal-cell.phy{border-bottom:3px solid var(--phy)}
+.cal-cell.chem{border-bottom:3px solid var(--chem)}
+.cal-cell.bio.phy{border-bottom:3px solid var(--phy)}
+.cal-cell.bio.phy::after,.cal-cell.chem.phy::after{
+  content:'';position:absolute;bottom:-3px;left:0;width:50%;height:3px;
+  background:var(--bio);
+}
+.cal-cell.chem.phy{border-bottom:3px solid var(--phy)}
+.cal-cell.chem.phy::after{background:var(--chem)}
+.cal-legend{display:flex;gap:16px;margin-top:16px;flex-wrap:wrap;justify-content:center}
+.legend-item{display:flex;align-items:center;gap:6px;font-size:0.78rem;color:var(--text2)}
+.legend-dot{width:10px;height:10px;border-radius:3px;flex-shrink:0}
+
+/* Exam countdown */
+.countdown-card{
+  background:linear-gradient(135deg,rgba(236,72,153,0.15),rgba(139,92,246,0.12));
+  border:1px solid rgba(236,72,153,0.25);
+  border-radius:var(--radius);padding:20px;text-align:center;margin:12px 0;
+}
+.countdown-title{font-size:0.8rem;color:var(--text3);font-weight:600;text-transform:uppercase;letter-spacing:0.08em;margin-bottom:12px}
+.countdown-units{display:flex;gap:12px;justify-content:center}
+.countdown-unit{
+  display:flex;flex-direction:column;align-items:center;
+  background:var(--glass2);border-radius:10px;padding:10px 14px;min-width:56px;
+}
+.countdown-num{font-size:1.5rem;font-weight:800;font-variant-numeric:tabular-nums;color:var(--pink)}
+.countdown-label{font-size:0.65rem;color:var(--text3);font-weight:600;text-transform:uppercase;margin-top:2px}
+
+/* ===== PROGRESS PAGE ===== */
+.progress-ring-container{
+  display:flex;flex-direction:column;align-items:center;
+  padding:24px 20px;
+  background:linear-gradient(135deg,rgba(139,92,246,0.15),rgba(59,130,246,0.12));
+  border:1px solid rgba(139,92,246,0.25);border-radius:var(--radius);
+  margin:12px 0;
+}
+.ring-wrapper{position:relative;width:160px;height:160px;margin:0 auto}
+.ring-svg{transform:rotate(-90deg)}
+.ring-bg{fill:none;stroke:var(--glass3);stroke-width:12}
+.ring-fill{
+  fill:none;stroke-width:12;stroke-linecap:round;
+  stroke-dasharray:440;stroke-dashoffset:440;
+  transition:stroke-dashoffset 1.2s cubic-bezier(0.4,0,0.2,1);
+  stroke:url(#ringGrad);
+}
+.ring-center{
+  position:absolute;inset:0;display:flex;flex-direction:column;
+  align-items:center;justify-content:center;
+}
+.ring-pct{font-size:2rem;font-weight:800;line-height:1}
+.ring-sublabel{font-size:0.72rem;color:var(--text3);font-weight:600;margin-top:2px}
+
+/* XP Bar */
+.xp-bar-wrap{width:100%;margin-top:20px}
+.xp-header{display:flex;justify-content:space-between;font-size:0.82rem;font-weight:600;margin-bottom:6px}
+.xp-track{height:10px;background:var(--glass3);border-radius:99px;overflow:hidden}
+.xp-fill{
+  height:100%;border-radius:99px;
+  background:linear-gradient(90deg,var(--purple),var(--pink));
+  transition:width 1s cubic-bezier(0.4,0,0.2,1);
+}
+
+/* Subject progress */
+.subj-progress-row{margin:10px 0}
+.subj-prog-header{
+  display:flex;align-items:center;gap:10px;
+  margin-bottom:6px;
+}
+.subj-dot{width:10px;height:10px;border-radius:50%;flex-shrink:0}
+.subj-prog-name{flex:1;font-size:0.88rem;font-weight:600}
+.subj-prog-pct{font-size:0.82rem;font-weight:700;color:var(--text2)}
+.prog-track{height:8px;background:var(--glass3);border-radius:99px;overflow:hidden}
+.prog-fill{
+  height:100%;border-radius:99px;
+  transition:width 1s cubic-bezier(0.4,0,0.2,1);
+}
+input[type=range]{
+  width:100%;margin-top:6px;
+  -webkit-appearance:none;appearance:none;
+  height:4px;background:var(--glass3);border-radius:99px;outline:none;cursor:pointer;
+}
+input[type=range]::-webkit-slider-thumb{
+  -webkit-appearance:none;width:18px;height:18px;border-radius:50%;
+  background:linear-gradient(135deg,var(--blue),var(--purple));
+  border:2px solid #fff;box-shadow:0 2px 8px rgba(59,130,246,0.4);cursor:pointer;
+  transition:transform 0.2s;
+}
+input[type=range]::-webkit-slider-thumb:hover{transform:scale(1.2)}
+
+/* Achievements */
+.badges-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:10px}
+.badge{
+  background:var(--glass);border:1px solid var(--border);
+  border-radius:var(--radius2);padding:14px 10px;text-align:center;
+  transition:all 0.3s;
+}
+.badge.earned{
+  background:linear-gradient(135deg,rgba(245,158,11,0.15),rgba(236,72,153,0.1));
+  border-color:rgba(245,158,11,0.35);
+}
+.badge.earned:hover{transform:scale(1.06);box-shadow:0 8px 24px rgba(245,158,11,0.2)}
+.badge-icon{font-size:1.8rem;margin-bottom:6px}
+.badge-name{font-size:0.7rem;font-weight:700;color:var(--text2);line-height:1.3}
+.badge.locked .badge-icon{filter:grayscale(1) opacity(0.4)}
+.badge.locked .badge-name{color:var(--text3)}
+
+/* ===== STUDY TOOLS PAGE ===== */
+/* Pomodoro */
+.pomo-circle{
+  width:200px;height:200px;border-radius:50%;
+  margin:16px auto;display:flex;flex-direction:column;
+  align-items:center;justify-content:center;
+  position:relative;
+  background:conic-gradient(var(--blue) 0deg, var(--glass3) 0deg);
+  box-shadow:0 0 40px rgba(59,130,246,0.3),inset 0 0 40px rgba(0,0,0,0.2);
+  transition:background 0.5s;
+}
+.pomo-inner{
+  position:absolute;inset:12px;border-radius:50%;
+  background:var(--bg2);display:flex;flex-direction:column;
+  align-items:center;justify-content:center;
+  border:1px solid var(--border);
+}
+.pomo-time{
+  font-size:2.8rem;font-weight:800;font-variant-numeric:tabular-nums;
+  font-family:'JetBrains Mono',monospace;line-height:1;
+}
+.pomo-mode{font-size:0.75rem;color:var(--text3);font-weight:600;margin-top:4px;text-transform:uppercase;letter-spacing:0.08em}
+.pomo-btns{display:flex;gap:12px;justify-content:center;margin-top:16px;flex-wrap:wrap}
+.pomo-btn{
+  padding:12px 24px;border-radius:12px;border:none;cursor:pointer;
+  font-size:0.85rem;font-weight:700;letter-spacing:0.04em;
+  transition:all 0.25s;color:#fff;
+}
+.pomo-btn-start{background:linear-gradient(135deg,var(--blue),var(--purple))}
+.pomo-btn-pause{background:linear-gradient(135deg,var(--orange),#ff6b35)}
+.pomo-btn-reset{background:var(--glass2);color:var(--text2);border:1px solid var(--border)}
+.pomo-btn:hover{transform:translateY(-2px);box-shadow:0 6px 20px rgba(0,0,0,0.3)}
+.pomo-btn:active{transform:scale(0.96)}
+.pomo-sessions{text-align:center;color:var(--text3);font-size:0.8rem;margin-top:12px}
+.pomo-dots{display:flex;gap:6px;justify-content:center;margin-top:6px}
+.pomo-dot{
+  width:10px;height:10px;border-radius:50%;
+  background:var(--glass3);border:1px solid var(--border);transition:all 0.3s;
+}
+.pomo-dot.done{background:linear-gradient(135deg,var(--blue),var(--purple))}
+
+/* Notes */
+.notes-area{
+  width:100%;min-height:160px;resize:vertical;
+  background:var(--glass);border:1px solid var(--border);
+  border-radius:var(--radius2);padding:14px;
+  color:var(--text1);font-family:'Inter',sans-serif;font-size:0.88rem;
+  line-height:1.6;outline:none;transition:border 0.25s;
+}
+.notes-area:focus{border-color:var(--blue);box-shadow:0 0 0 3px rgba(59,130,246,0.12)}
+.notes-actions{display:flex;gap:10px;margin-top:10px;flex-wrap:wrap}
+.small-btn{
+  padding:9px 16px;border-radius:10px;border:1px solid var(--border);
+  background:var(--glass2);color:var(--text2);
+  font-size:0.78rem;font-weight:600;cursor:pointer;transition:all 0.25s;
+}
+.small-btn:hover{background:var(--glass3);color:var(--text1);border-color:var(--border2)}
+.small-btn.primary{
+  background:linear-gradient(135deg,var(--blue),var(--purple));
+  color:#fff;border:none;
+}
+.small-btn.primary:hover{box-shadow:0 4px 16px rgba(59,130,246,0.35);transform:translateY(-1px)}
+
+/* Quote */
+.quote-card{
+  background:linear-gradient(135deg,rgba(20,184,166,0.15),rgba(59,130,246,0.1));
+  border:1px solid rgba(20,184,166,0.25);border-radius:var(--radius);
+  padding:20px;text-align:center;margin:12px 0;
+}
+.quote-text{font-size:0.95rem;font-style:italic;line-height:1.6;color:var(--text1);margin-bottom:8px}
+.quote-author{font-size:0.78rem;color:var(--text3);font-weight:600}
+
+/* Goal tracker */
+.goal-item{
+  display:flex;align-items:center;gap:12px;
+  padding:12px 16px;border-radius:var(--radius2);
+  background:var(--glass);border:1px solid var(--border);
+  margin:8px 0;transition:all 0.25s;cursor:pointer;
+}
+.goal-item:hover{background:var(--glass2);border-color:var(--border2)}
+.goal-check{
+  width:22px;height:22px;border-radius:7px;border:2px solid var(--border2);
+  flex-shrink:0;display:flex;align-items:center;justify-content:center;
+  transition:all 0.25s;font-size:0.8rem;
+}
+.goal-item.done .goal-check{
+  background:linear-gradient(135deg,var(--green),var(--teal));
+  border-color:transparent;color:#fff;
+}
+.goal-item.done .goal-text{text-decoration:line-through;color:var(--text3)}
+.goal-text{font-size:0.88rem;font-weight:500}
+
+/* Analytics */
+.analytics-grid{display:grid;grid-template-columns:repeat(2,1fr);gap:10px;margin:10px 0}
+.analytic-card{
+  background:var(--glass);border:1px solid var(--border);
+  border-radius:var(--radius2);padding:14px;text-align:center;transition:all 0.3s;
+}
+.analytic-card:hover{transform:translateY(-3px);border-color:var(--border2)}
+.analytic-num{font-size:1.8rem;font-weight:800;margin-bottom:2px}
+.analytic-label{font-size:0.72rem;color:var(--text3);font-weight:600;text-transform:uppercase;letter-spacing:0.05em}
+.mini-bar-wrap{display:flex;align-items:flex-end;gap:4px;height:48px;margin-top:12px}
+.mini-bar{
+  flex:1;border-radius:4px;
+  background:linear-gradient(to top,var(--blue),var(--purple));
+  opacity:0.7;transition:all 0.3s;min-height:4px;
+}
+.mini-bar:hover{opacity:1;transform:scaleY(1.05);transform-origin:bottom}
+
+/* Classes page daily routine */
+.routine-card{
+  background:linear-gradient(135deg,rgba(20,184,166,0.12),rgba(59,130,246,0.08));
+  border:1px solid rgba(20,184,166,0.2);border-radius:var(--radius);
+  padding:18px;margin:12px 0;
+}
+.routine-item{
+  display:flex;align-items:center;gap:12px;
+  padding:10px 0;border-bottom:1px solid var(--border);
+}
+.routine-item:last-child{border-bottom:none;padding-bottom:0}
+.routine-time-icon{font-size:1.4rem;width:36px;text-align:center}
+.routine-info strong{font-size:0.88rem;display:block;margin-bottom:2px}
+.routine-info span{font-size:0.78rem;color:var(--text3)}
+
+/* Toast */
+.toast{
+  position:fixed;top:80px;left:50%;transform:translateX(-50%) translateY(-100px);
+  background:var(--glass3);border:1px solid var(--border2);
+  backdrop-filter:blur(20px);border-radius:12px;padding:12px 20px;
+  font-size:0.85rem;font-weight:600;z-index:9999;transition:transform 0.35s cubic-bezier(0.34,1.56,0.64,1);
+  white-space:nowrap;box-shadow:var(--shadow2);color:var(--text1);
+}
+.toast.show{transform:translateX(-50%) translateY(0)}
+
+/* Motivational bar */
+.streak-bar{
+  display:flex;align-items:center;gap:12px;
+  background:linear-gradient(90deg,rgba(245,158,11,0.15),rgba(236,72,153,0.1));
+  border:1px solid rgba(245,158,11,0.25);border-radius:var(--radius2);
+  padding:12px 16px;margin:12px 0;
+}
+.streak-icon{font-size:1.5rem}
+.streak-text strong{font-size:0.95rem;display:block}
+.streak-text span{font-size:0.78rem;color:var(--text3)}
+
+/* ===== SCROLLBAR ===== */
+::-webkit-scrollbar{width:5px}
+::-webkit-scrollbar-track{background:transparent}
+::-webkit-scrollbar-thumb{background:var(--glass3);border-radius:99px}
+
+/* ===== MODAL ===== */
+.modal-overlay{
+  position:fixed;inset:0;background:rgba(0,0,0,0.7);
+  backdrop-filter:blur(8px);z-index:500;
+  display:flex;align-items:flex-end;justify-content:center;
+  opacity:0;pointer-events:none;transition:opacity 0.3s;
+}
+.modal-overlay.open{opacity:1;pointer-events:all}
+.modal-sheet{
+  background:var(--bg2);border:1px solid var(--border);
+  border-radius:20px 20px 0 0;padding:24px;width:100%;max-width:768px;
+  transform:translateY(100%);transition:transform 0.4s cubic-bezier(0.4,0,0.2,1);
+  max-height:80vh;overflow-y:auto;
+}
+.modal-overlay.open .modal-sheet{transform:translateY(0)}
+.modal-handle{
+  width:40px;height:4px;border-radius:99px;background:var(--border2);
+  margin:0 auto 20px;
+}
+
+/* ===== UTILITY ===== */
+.flex{display:flex}.gap8{gap:8px}.gap12{gap:12px}.items-center{align-items:center}
+.justify-between{justify-content:space-between}.mt4{margin-top:4px}.mt8{margin-top:8px}.mt12{margin-top:12px}
+.text-sm{font-size:0.82rem}.text-xs{font-size:0.72rem}.font-bold{font-weight:700}
+.color-text2{color:var(--text2)}.color-text3{color:var(--text3)}
+.text-center{text-align:center}.w-full{width:100%}
+.separator{height:1px;background:var(--border);margin:16px 0}
+.chip{
+  display:inline-flex;align-items:center;gap:4px;
+  padding:4px 10px;border-radius:20px;font-size:0.72rem;font-weight:600;
+  background:var(--glass2);border:1px solid var(--border);color:var(--text2);
+}
+
+/* ===== RESPONSIVE ===== */
+@media(max-width:520px){
+  .clock-time{font-size:2.5rem}
+  .widget-grid{gap:8px}
+  .badges-grid{grid-template-columns:repeat(3,1fr);gap:8px}
+  .resource-grid{grid-template-columns:1fr 1fr}
+  .pomo-time{font-size:2.4rem}
+}
+@media(max-width:380px){
+  .resource-grid{grid-template-columns:1fr}
+  .analytics-grid{grid-template-columns:1fr}
+}
+
+/* ===== SETTINGS TOGGLE ===== */
+.toggle-row{
+  display:flex;align-items:center;justify-content:space-between;
+  padding:14px 16px;background:var(--glass);border:1px solid var(--border);
+  border-radius:var(--radius2);margin:8px 0;
+}
+.toggle-info strong{font-size:0.9rem;display:block}
+.toggle-info span{font-size:0.75rem;color:var(--text3)}
+.toggle-switch{
+  position:relative;width:48px;height:26px;cursor:pointer;flex-shrink:0;
+}
+.toggle-switch input{opacity:0;width:0;height:0;position:absolute}
+.toggle-track{
+  position:absolute;inset:0;border-radius:99px;
+  background:var(--glass3);border:1px solid var(--border);transition:all 0.3s;
+}
+.toggle-thumb{
+  position:absolute;top:3px;left:3px;width:20px;height:20px;border-radius:50%;
+  background:#fff;transition:all 0.3s;box-shadow:0 2px 6px rgba(0,0,0,0.3);
+}
+input:checked + .toggle-track{background:linear-gradient(135deg,var(--blue),var(--purple));border-color:transparent}
+input:checked ~ .toggle-thumb,.toggle-switch input:checked ~ * .toggle-thumb{left:25px}
+.toggle-switch input:checked + .toggle-track + .toggle-thumb{left:25px}
+
+/* settings page misc */
+.settings-link{
+  display:flex;align-items:center;gap:14px;padding:14px 16px;
+  background:var(--glass);border:1px solid var(--border);border-radius:var(--radius2);
+  margin:8px 0;text-decoration:none;color:var(--text1);transition:all 0.25s;
+}
+.settings-link:hover{background:var(--glass2);border-color:var(--border2);transform:translateX(4px)}
+.settings-link-icon{
+  width:40px;height:40px;border-radius:12px;
+  display:flex;align-items:center;justify-content:center;font-size:1.2rem;flex-shrink:0;
+}
+.settings-link-info{flex:1}
+.settings-link-info strong{font-size:0.9rem;display:block}
+.settings-link-info span{font-size:0.75rem;color:var(--text3)}
+.settings-link-arrow{color:var(--text3);font-size:1rem}
+
+/* profile */
+.profile-header{
+  display:flex;align-items:center;gap:16px;padding:20px;
+  background:linear-gradient(135deg,rgba(59,130,246,0.15),rgba(139,92,246,0.12));
+  border:1px solid rgba(59,130,246,0.25);border-radius:var(--radius);
+  margin:12px 0;
+}
+.avatar{
+  width:60px;height:60px;border-radius:18px;flex-shrink:0;
+  background:linear-gradient(135deg,var(--blue),var(--purple));
+  display:flex;align-items:center;justify-content:center;
+  font-size:1.6rem;box-shadow:var(--glow);
+}
+.profile-name{font-size:1.1rem;font-weight:800;margin-bottom:4px}
+.profile-level{font-size:0.8rem;color:var(--text3);font-weight:600}
+
+/* daily routine banner */
+.daily-routine-section{
+  background:linear-gradient(135deg,rgba(20,184,166,0.1),rgba(59,130,246,0.08));
+  border:1px solid rgba(20,184,166,0.2);border-radius:var(--radius);padding:18px;margin:12px 0;
+}
+</style>
+</head>
+<body>
+
+<!-- BACKGROUND -->
+<div class="bg-canvas"></div>
+<div class="particles" id="particles"></div>
+
+<!-- TOAST -->
+<div class="toast" id="toast"></div>
+
+<!-- APP -->
+<div class="app">
+
+  <!-- TOP BAR -->
+  <div class="topbar">
+    <div class="topbar-logo">
+      <div class="logo-icon">📚</div>
+      <span>FTIAN OS</span>
+    </div>
+    <div class="topbar-actions">
+      <div class="icon-btn" id="themeToggleBtn" title="Toggle theme">🌙</div>
+      <div class="icon-btn" onclick="showPage('settings')">⚙️</div>
+    </div>
+  </div>
+
+  <!-- =================== HOME PAGE =================== -->
+  <div class="page active" id="page-home">
+
+    <!-- Clock Widget -->
+    <div class="clock-widget">
+      <div class="clock-greeting" id="greeting">Good morning!</div>
+      <div class="clock-time">
+        <span id="clockH">00</span>:<span id="clockM">00</span><span class="clock-seconds">:<span id="clockS">00</span></span>
+      </div>
+      <div class="clock-date" id="clockDate"></div>
+    </div>
+
+    <!-- Streak Bar -->
+    <div class="streak-bar">
+      <div class="streak-icon">🔥</div>
+      <div class="streak-text">
+        <strong id="streakCount">0-day study streak</strong>
+        <span>Keep going – consistency beats intensity!</span>
+      </div>
+    </div>
+
+    <!-- Widgets -->
+    <div class="widget-grid">
+      <div class="widget widget-streak" onclick="showPage('progress')">
+        <div class="widget-icon">📊</div>
+        <div class="widget-value" id="homeOverall">0%</div>
+        <div class="widget-label">Overall Progress</div>
+      </div>
+      <div class="widget widget-xp" onclick="showPage('progress')">
+        <div class="widget-icon">⚡</div>
+        <div class="widget-value" id="homeXP">0 XP</div>
+        <div class="widget-label">Experience Points</div>
+      </div>
+      <div class="widget widget-today" onclick="showPage('calendar')">
+        <div class="widget-icon">📅</div>
+        <div class="widget-value" id="todayClassCount">0</div>
+        <div class="widget-label">Classes Today</div>
+      </div>
+      <div class="widget widget-pomodoro-quick" onclick="showPage('tools')">
+        <div class="widget-icon">⏱️</div>
+        <div class="widget-value" id="pomoCountHome">0</div>
+        <div class="widget-label">Pomodoros Done</div>
+      </div>
+    </div>
+
+    <!-- Today's Classes -->
+    <div class="section-header">
+      <span class="section-title">📖 Today's Classes</span>
+      <span class="section-badge" id="todayDay">—</span>
+    </div>
+    <div id="todayClasses"></div>
+
+    <!-- Quick Links -->
+    <div class="section-header">
+      <span class="section-title">⚡ Quick Actions</span>
+    </div>
+    <div class="widget-grid">
+      <div class="widget" onclick="showPage('classes')" style="cursor:pointer">
+        <div class="widget-icon">🏫</div>
+        <div class="widget-label" style="font-size:0.85rem;font-weight:700;color:var(--text1)">My Classes</div>
+      </div>
+      <div class="widget" onclick="showPage('ielts')" style="cursor:pointer">
+        <div class="widget-icon">🎓</div>
+        <div class="widget-label" style="font-size:0.85rem;font-weight:700;color:var(--text1)">IELTS Hub</div>
+      </div>
+      <div class="widget" onclick="showPage('calendar')" style="cursor:pointer">
+        <div class="widget-icon">🗓️</div>
+        <div class="widget-label" style="font-size:0.85rem;font-weight:700;color:var(--text1)">Calendar</div>
+      </div>
+      <div class="widget" onclick="showPage('tools')" style="cursor:pointer">
+        <div class="widget-icon">🛠️</div>
+        <div class="widget-label" style="font-size:0.85rem;font-weight:700;color:var(--text1)">Study Tools</div>
+      </div>
+    </div>
+
+    <!-- Motivational Quote -->
+    <div class="quote-card" id="quoteCard">
+      <div class="quote-text" id="quoteText">"Education is the passport to the future, for tomorrow belongs to those who prepare for it today."</div>
+      <div class="quote-author" id="quoteAuthor">— Malcolm X</div>
+    </div>
+
+  </div>
+
+  <!-- =================== CLASSES PAGE =================== -->
+  <div class="page" id="page-classes">
+
+    <div class="section-header">
+      <span class="section-title">🏫 My Subjects</span>
+      <span class="section-badge">4 Active</span>
+    </div>
+
+    <!-- Subject Cards -->
+    <div class="subject-card">
+      <div class="subject-icon" style="background:rgba(59,130,246,0.15)">🧬</div>
+      <div class="subject-info">
+        <div class="subject-name">Biology</div>
+        <div class="subject-time">Mon &amp; Wed · 7:15 PM</div>
+      </div>
+      <a class="btn ripple-btn" style="background:linear-gradient(135deg,#2563eb,#3b82f6)" href="https://www.facebook.com/share/g/1EkynB4sVV/" target="_blank" rel="noopener">JOIN CLASS</a>
+    </div>
+    <div class="subject-card">
+      <div class="subject-icon" style="background:rgba(245,158,11,0.15)">⚛️</div>
+      <div class="subject-info">
+        <div class="subject-name">Physics</div>
+        <div class="subject-time">Fri &amp; Sat · 10:00 AM</div>
+      </div>
+      <a class="btn ripple-btn" style="background:linear-gradient(135deg,#d97706,#f59e0b)" href="https://www.facebook.com/share/g/1cTSFiN6o8/" target="_blank" rel="noopener">JOIN CLASS</a>
+    </div>
+    <div class="subject-card">
+      <div class="subject-icon" style="background:rgba(16,185,129,0.15)">🧪</div>
+      <div class="subject-info">
+        <div class="subject-name">Chemistry</div>
+        <div class="subject-time">Thu &amp; Sat · 7:15 PM</div>
+      </div>
+      <a class="btn ripple-btn" style="background:linear-gradient(135deg,#059669,#10b981)" href="https://www.facebook.com/share/g/19MFkhfuLi/" target="_blank" rel="noopener">JOIN CLASS</a>
+    </div>
+    <div class="subject-card">
+      <div class="subject-icon" style="background:rgba(139,92,246,0.15)">📘</div>
+      <div class="subject-info">
+        <div class="subject-name">Bangla</div>
+        <div class="subject-time">Mon &amp; Wed · 10:00 PM</div>
+      </div>
+      <a class="btn ripple-btn" style="background:linear-gradient(135deg,#7c3aed,#8b5cf6)" href="https://www.facebook.com/share/g/1Tqpot2T1M/" target="_blank" rel="noopener">JOIN CLASS</a>
+    </div>
+
+    <!-- Weekly Routine -->
+    <div class="section-header">
+      <span class="section-title">📋 Weekly Routine</span>
+    </div>
+    <div class="card">
+      <table class="week-table">
+        <thead>
+          <tr>
+            <th>Day</th><th>Subject</th><th>Time</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr><td><span class="day-badge">Mon</span></td><td>🧬 Biology</td><td>7:15 PM</td></tr>
+          <tr><td><span class="day-badge">Mon</span></td><td>📘 Bangla</td><td>10:00 PM</td></tr>
+          <tr><td><span class="day-badge">Wed</span></td><td>🧬 Biology</td><td>7:15 PM</td></tr>
+          <tr><td><span class="day-badge">Wed</span></td><td>📘 Bangla</td><td>10:00 PM</td></tr>
+          <tr><td><span class="day-badge">Thu</span></td><td>🧪 Chemistry</td><td>7:15 PM</td></tr>
+          <tr><td><span class="day-badge">Fri</span></td><td>⚛️ Physics</td><td>10:00 AM</td></tr>
+          <tr><td><span class="day-badge">Sat</span></td><td>⚛️ Physics</td><td>10:00 AM</td></tr>
+          <tr><td><span class="day-badge">Sat</span></td><td>🧪 Chemistry</td><td>7:15 PM</td></tr>
+        </tbody>
+      </table>
+    </div>
+
+    <!-- Discussion Group -->
+    <div class="card" style="text-align:center">
+      <div style="font-size:1.5rem;margin-bottom:8px">💬</div>
+      <div style="font-weight:700;margin-bottom:4px">Discussion Group</div>
+      <div style="font-size:0.82rem;color:var(--text3);margin-bottom:14px">Join our Facebook discussion community</div>
+      <a class="btn ripple-btn" style="display:inline-block;background:linear-gradient(135deg,#1877f2,#4299f7);padding:12px 28px;border-radius:12px;font-weight:700;color:#fff;text-decoration:none;font-size:0.85rem" href="https://www.facebook.com/share/g/19EmYgitwB/" target="_blank" rel="noopener">OPEN GROUP</a>
+    </div>
+
+    <!-- Official Website -->
+    <div class="card" style="text-align:center">
+      <div style="font-size:1.5rem;margin-bottom:8px">🌐</div>
+      <div style="font-weight:700;margin-bottom:4px">FT Education Official</div>
+      <div style="font-size:0.82rem;color:var(--text3);margin-bottom:14px">Visit the official FT Education website</div>
+      <a class="btn ripple-btn" style="display:inline-block;background:linear-gradient(135deg,var(--teal),var(--blue));padding:12px 28px;border-radius:12px;font-weight:700;color:#fff;text-decoration:none;font-size:0.85rem" href="https://ft.education/" target="_blank" rel="noopener">OPEN WEBSITE</a>
+    </div>
+
+    <!-- Daily IELTS Routine -->
+    <div class="section-header">
+      <span class="section-title">📅 Daily Study Routine</span>
+    </div>
+    <div class="daily-routine-section">
+      <div class="routine-item">
+        <div class="routine-time-icon">🌅</div>
+        <div class="routine-info">
+          <strong>Morning Session</strong>
+          <span>15 min British Council Reading</span>
+        </div>
+      </div>
+      <div class="routine-item">
+        <div class="routine-time-icon">☀️</div>
+        <div class="routine-info">
+          <strong>Afternoon Session</strong>
+          <span>20 min Cambridge Write &amp; Improve</span>
+        </div>
+      </div>
+      <div class="routine-item">
+        <div class="routine-time-icon">🌙</div>
+        <div class="routine-info">
+          <strong>Night Session</strong>
+          <span>15 min SmallTalk2Me Speaking</span>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- =================== CALENDAR PAGE =================== -->
+  <div class="page" id="page-calendar">
+
+    <div class="section-header">
+      <span class="section-title">📅 Class Calendar</span>
+    </div>
+
+    <!-- Exam Countdown -->
+    <div class="countdown-card">
+      <div class="countdown-title">⏳ Next Exam Countdown</div>
+      <div class="countdown-units">
+        <div class="countdown-unit"><div class="countdown-num" id="cdDays">--</div><div class="countdown-label">Days</div></div>
+        <div class="countdown-unit"><div class="countdown-num" id="cdHours">--</div><div class="countdown-label">Hours</div></div>
+        <div class="countdown-unit"><div class="countdown-num" id="cdMins">--</div><div class="countdown-label">Mins</div></div>
+        <div class="countdown-unit"><div class="countdown-num" id="cdSecs">--</div><div class="countdown-label">Secs</div></div>
+      </div>
+      <div style="margin-top:12px;font-size:0.78rem;color:var(--text3)">Target: <span id="examDateLabel">Set exam date below</span></div>
+    </div>
+
+    <!-- Set exam date -->
+    <div class="card" style="padding:14px 16px">
+      <div style="font-size:0.78rem;color:var(--text3);font-weight:600;margin-bottom:8px">Set Exam Date</div>
+      <div style="display:flex;gap:10px;align-items:center">
+        <input type="date" id="examDateInput" style="flex:1;background:var(--glass2);border:1px solid var(--border);border-radius:10px;padding:10px;color:var(--text1);font-family:'Inter',sans-serif;font-size:0.85rem;outline:none"/>
+        <button class="small-btn primary" onclick="saveExamDate()">Set</button>
+      </div>
+    </div>
+
+    <!-- Calendar Card -->
+    <div class="card" style="padding:16px">
+      <div class="cal-header">
+        <button class="cal-nav-btn" id="calPrev">◀</button>
+        <span class="cal-month-title" id="calTitle">—</span>
+        <button class="cal-nav-btn" id="calNext">▶</button>
+      </div>
+      <div class="cal-days-row" id="calDayHeaders"></div>
+      <div class="cal-grid" id="calGrid"></div>
+      <div class="cal-legend">
+        <div class="legend-item"><div class="legend-dot" style="background:var(--bio)"></div>Biology (Mon, Wed)</div>
+        <div class="legend-item"><div class="legend-dot" style="background:var(--phy)"></div>Physics (Fri, Sat)</div>
+        <div class="legend-item"><div class="legend-dot" style="background:var(--chem)"></div>Chemistry (Thu, Sat)</div>
+        <div class="legend-item"><div class="legend-dot" style="background:linear-gradient(135deg,var(--blue),var(--purple))"></div>Today</div>
+      </div>
+    </div>
+
+    <!-- Daily Planner -->
+    <div class="section-header">
+      <span class="section-title">🗒️ Daily Planner</span>
+    </div>
+    <div class="card">
+      <div style="font-size:0.82rem;color:var(--text3);margin-bottom:10px" id="plannerDate"></div>
+      <textarea class="notes-area" id="dailyPlanner" placeholder="Plan your day... Add tasks, reminders, and goals for today ✍️" style="min-height:120px"></textarea>
+      <div class="notes-actions">
+        <button class="small-btn primary" onclick="savePlanner()">Save Plan</button>
+        <button class="small-btn" onclick="clearPlanner()">Clear</button>
+      </div>
+    </div>
+
+  </div>
+
+  <!-- =================== PROGRESS PAGE =================== -->
+  <div class="page" id="page-progress">
+
+    <!-- Overall Ring -->
+    <div class="progress-ring-container">
+      <div class="clock-greeting" style="margin-bottom:16px;text-align:center">📈 Overall Progress</div>
+      <div class="ring-wrapper">
+        <svg class="ring-svg" width="160" height="160" viewBox="0 0 160 160">
+          <defs>
+            <linearGradient id="ringGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+              <stop offset="0%" style="stop-color:#3b82f6"/>
+              <stop offset="100%" style="stop-color:#8b5cf6"/>
+            </linearGradient>
+          </defs>
+          <circle class="ring-bg" cx="80" cy="80" r="70"/>
+          <circle class="ring-fill" id="mainRing" cx="80" cy="80" r="70"/>
+        </svg>
+        <div class="ring-center">
+          <div class="ring-pct" id="ringPct">0%</div>
+          <div class="ring-sublabel">Complete</div>
+        </div>
+      </div>
+      <!-- Level & XP -->
+      <div class="xp-bar-wrap">
+        <div class="xp-header">
+          <span>⚡ Level <span id="levelNum">1</span> <span id="levelTitle" style="color:var(--text3);font-weight:500">Beginner</span></span>
+          <span id="xpText" style="color:var(--purple)">0 / 500 XP</span>
+        </div>
+        <div class="xp-track"><div class="xp-fill" id="xpBar" style="width:0%"></div></div>
+      </div>
+    </div>
+
+    <!-- Streak -->
+    <div class="streak-bar">
+      <div class="streak-icon">🔥</div>
+      <div class="streak-text">
+        <strong id="streakCount2">0-day streak</strong>
+        <span>Study daily to maintain your streak</span>
+      </div>
+      <button class="small-btn primary" onclick="recordStudyDay()" style="flex-shrink:0;padding:8px 12px;font-size:0.75rem">✓ Studied Today</button>
+    </div>
+
+    <!-- Subject Progress -->
+    <div class="section-header">
+      <span class="section-title">📚 Subject Progress</span>
+    </div>
+    <div class="card" id="subjectProgressContainer"></div>
+
+    <!-- Achievements -->
+    <div class="section-header">
+      <span class="section-title">🏆 Achievements</span>
+    </div>
+    <div class="card">
+      <div class="badges-grid" id="badgesGrid"></div>
+    </div>
+
+  </div>
+
+  <!-- =================== TOOLS PAGE =================== -->
+  <div class="page" id="page-tools">
+
+    <!-- Pomodoro -->
+    <div class="section-header">
+      <span class="section-title">⏱️ Pomodoro Timer</span>
+    </div>
+    <div class="card" style="text-align:center">
+      <div class="pomo-circle" id="pomoCircle">
+        <div class="pomo-inner">
+          <div class="pomo-time" id="pomoDisplay">25:00</div>
+          <div class="pomo-mode" id="pomoMode">Focus Time</div>
+        </div>
+      </div>
+      <div class="pomo-sessions">Session <span id="pomoSession">1</span> of 4</div>
+      <div class="pomo-dots" id="pomoDots"></div>
+      <div class="pomo-btns">
+        <button class="pomo-btn pomo-btn-start" id="pomoStartBtn" onclick="togglePomo()">▶ Start</button>
+        <button class="pomo-btn pomo-btn-reset" onclick="resetPomo()">↺ Reset</button>
+      </div>
+      <div style="display:flex;gap:10px;justify-content:center;margin-top:14px;flex-wrap:wrap">
+        <div class="chip" onclick="setPomoDuration(25)" style="cursor:pointer">25 min Focus</div>
+        <div class="chip" onclick="setPomoDuration(50)" style="cursor:pointer">50 min Deep Work</div>
+        <div class="chip" onclick="setPomoDuration(5)" style="cursor:pointer">5 min Break</div>
+      </div>
+    </div>
+
+    <!-- Weekly Analytics -->
+    <div class="section-header">
+      <span class="section-title">📊 Weekly Analytics</span>
+    </div>
+    <div class="analytics-grid">
+      <div class="analytic-card">
+        <div class="analytic-num" style="color:var(--blue)" id="analyticHours">0h</div>
+        <div class="analytic-label">Study Hours</div>
+      </div>
+      <div class="analytic-card">
+        <div class="analytic-num" style="color:var(--purple)" id="analyticPomos">0</div>
+        <div class="analytic-label">Pomodoros</div>
+      </div>
+      <div class="analytic-card">
+        <div class="analytic-num" style="color:var(--green)" id="analyticStreak">0</div>
+        <div class="analytic-label">Day Streak</div>
+      </div>
+      <div class="analytic-card">
+        <div class="analytic-num" style="color:var(--orange)" id="analyticGoals">0%</div>
+        <div class="analytic-label">Goals Done</div>
+      </div>
+    </div>
+    <div class="card">
+      <div style="font-size:0.78rem;color:var(--text3);font-weight:600;margin-bottom:8px">Pomodoros This Week</div>
+      <div class="mini-bar-wrap" id="weekBars"></div>
+      <div style="display:flex;justify-content:space-between;margin-top:6px">
+        <span style="font-size:0.7rem;color:var(--text3)">Mon</span>
+        <span style="font-size:0.7rem;color:var(--text3)">Tue</span>
+        <span style="font-size:0.7rem;color:var(--text3)">Wed</span>
+        <span style="font-size:0.7rem;color:var(--text3)">Thu</span>
+        <span style="font-size:0.7rem;color:var(--text3)">Fri</span>
+        <span style="font-size:0.7rem;color:var(--text3)">Sat</span>
+        <span style="font-size:0.7rem;color:var(--text3)">Sun</span>
+      </div>
+    </div>
+
+    <!-- Smart Notes -->
+    <div class="section-header">
+      <span class="section-title">📝 Smart Notes</span>
+    </div>
+    <div class="card">
+      <textarea class="notes-area" id="smartNotes" placeholder="Write your notes here... Use it for formulas, vocabulary, key concepts, or anything you want to remember 🧠"></textarea>
+      <div class="notes-actions">
+        <button class="small-btn primary" onclick="saveNotes()">💾 Save</button>
+        <button class="small-btn" onclick="copyNotes()">📋 Copy</button>
+        <button class="small-btn" onclick="clearNotes()">🗑️ Clear</button>
+      </div>
+      <div style="font-size:0.72rem;color:var(--text3);margin-top:8px" id="notesStatus">Unsaved changes</div>
+    </div>
+
+    <!-- Goal Tracker -->
+    <div class="section-header">
+      <span class="section-title">🎯 Goal Tracker</span>
+    </div>
+    <div class="card">
+      <div id="goalsList"></div>
+      <div style="display:flex;gap:10px;margin-top:12px">
+        <input type="text" id="goalInput" placeholder="Add a new goal..." style="flex:1;background:var(--glass2);border:1px solid var(--border);border-radius:10px;padding:10px 12px;color:var(--text1);font-family:'Inter',sans-serif;font-size:0.85rem;outline:none" onkeydown="if(event.key==='Enter')addGoal()"/>
+        <button class="small-btn primary" onclick="addGoal()">+ Add</button>
+      </div>
+    </div>
+
+    <!-- Quote refresh -->
+    <div class="quote-card" id="quoteCard2">
+      <div class="quote-text" id="quoteText2"></div>
+      <div class="quote-author" id="quoteAuthor2"></div>
+      <button class="small-btn" onclick="refreshQuote()" style="margin-top:12px">🔄 New Quote</button>
+    </div>
+
+  </div>
+
+  <!-- =================== IELTS PAGE =================== -->
+  <div class="page" id="page-ielts">
+
+    <div class="section-header">
+      <span class="section-title">🎓 IELTS Resources Hub</span>
+    </div>
+
+    <!-- Practice platforms -->
+    <div style="font-size:0.8rem;color:var(--text3);font-weight:600;text-transform:uppercase;letter-spacing:0.06em;margin:16px 0 8px">📖 Practice Platforms</div>
+    <div class="resource-grid">
+      <a class="resource-card" href="https://takeielts.britishcouncil.org" target="_blank" rel="noopener">
+        <div class="resource-icon">📘</div>
+        <div class="resource-name">British Council</div>
+        <div class="resource-desc">Official free practice materials</div>
+      </a>
+      <a class="resource-card" href="https://writeandimprove.cambridge.org" target="_blank" rel="noopener">
+        <div class="resource-icon">✍️</div>
+        <div class="resource-name">Cambridge W&amp;I</div>
+        <div class="resource-desc">Free writing checker tool</div>
+      </a>
+      <a class="resource-card" href="https://ielts.org/study-and-prepare" target="_blank" rel="noopener">
+        <div class="resource-icon">📚</div>
+        <div class="resource-name">IELTS Official</div>
+        <div class="resource-desc">Official preparation materials</div>
+      </a>
+      <a class="resource-card" href="https://smalltalk2.me" target="_blank" rel="noopener">
+        <div class="resource-icon">🗣️</div>
+        <div class="resource-name">SmallTalk2Me</div>
+        <div class="resource-desc">AI speaking practice</div>
+      </a>
+      <a class="resource-card" href="https://cathoven.com" target="_blank" rel="noopener">
+        <div class="resource-icon">📖</div>
+        <div class="resource-name">Cathoven</div>
+        <div class="resource-desc">AI Reading &amp; Listening</div>
+      </a>
+      <a class="resource-card" href="https://chatgpt.com" target="_blank" rel="noopener">
+        <div class="resource-icon">🤖</div>
+        <div class="resource-name">ChatGPT</div>
+        <div class="resource-desc">Writing &amp; Speaking practice</div>
+      </a>
+    </div>
+
+    <!-- Video Resources -->
+    <div style="font-size:0.8rem;color:var(--text3);font-weight:600;text-transform:uppercase;letter-spacing:0.06em;margin:20px 0 8px">▶️ Video Resources</div>
+    <div class="resource-grid">
+      <a class="resource-card" href="https://www.youtube.com/playlist" target="_blank" rel="noopener">
+        <div class="resource-icon">📺</div>
+        <div class="resource-name">IELTS Class</div>
+        <div class="resource-desc">YouTube Playlist</div>
+      </a>
+      <a class="resource-card" href="https://www.youtube.com/playlist" target="_blank" rel="noopener">
+        <div class="resource-icon">📖</div>
+        <div class="resource-name">Basic Grammar</div>
+        <div class="resource-desc">YouTube Playlist</div>
+      </a>
+      <a class="resource-card" href="https://youtu.be/gVtVhaOTIVA" target="_blank" rel="noopener">
+        <div class="resource-icon">🚀</div>
+        <div class="resource-name">IELTS Start Up</div>
+        <div class="resource-desc">Beginner starter video</div>
+      </a>
+      <a class="resource-card" href="https://t.me/fizielts" target="_blank" rel="noopener">
+        <div class="resource-icon">📚</div>
+        <div class="resource-name">PDF Community</div>
+        <div class="resource-desc">Telegram PDFs</div>
+      </a>
+    </div>
+
+    <!-- Learning Videos -->
+    <div style="font-size:0.8rem;color:var(--text3);font-weight:600;text-transform:uppercase;letter-spacing:0.06em;margin:20px 0 8px">🗣️ Spoken English</div>
+    <div class="subject-card" style="margin:10px 0">
+      <div class="subject-icon" style="background:rgba(236,72,153,0.15)">🗣️</div>
+      <div class="subject-info">
+        <div class="subject-name">Basic Spoken English</div>
+        <div class="subject-time">Learn speaking from the beginning</div>
+      </div>
+      <a class="btn ripple-btn" style="background:linear-gradient(135deg,#dc2626,#ef4444)" href="https://youtu.be/GgogZaMwVes?si=8tyJA1ZGTF_7xjFt" target="_blank" rel="noopener">▶ WATCH</a>
+    </div>
+    <div class="subject-card" style="margin:10px 0">
+      <div class="subject-icon" style="background:rgba(20,184,166,0.15)">🧠</div>
+      <div class="subject-info">
+        <div class="subject-name">Be Smart</div>
+        <div class="subject-time">Communication &amp; smart English skills</div>
+      </div>
+      <a class="btn ripple-btn" style="background:linear-gradient(135deg,#0d9488,#14b8a6)" href="https://youtu.be/gcC-Z-RASHU?si=3W3Pobj5e8aqL5vJ" target="_blank" rel="noopener">▶ WATCH</a>
+    </div>
+
+    <!-- Daily IELTS Routine -->
+    <div class="section-header">
+      <span class="section-title">📅 Daily IELTS Routine</span>
+    </div>
+    <div class="daily-routine-section">
+      <div class="routine-item">
+        <div class="routine-time-icon">🌅</div>
+        <div class="routine-info">
+          <strong>Morning – 15 min</strong>
+          <span>British Council Reading Practice</span>
+        </div>
+      </div>
+      <div class="routine-item">
+        <div class="routine-time-icon">☀️</div>
+        <div class="routine-info">
+          <strong>Afternoon – 20 min</strong>
+          <span>Cambridge Write &amp; Improve</span>
+        </div>
+      </div>
+      <div class="routine-item">
+        <div class="routine-time-icon">🌙</div>
+        <div class="routine-info">
+          <strong>Night – 15 min</strong>
+          <span>SmallTalk2Me Speaking</span>
+        </div>
+      </div>
+    </div>
+
+  </div>
+
+  <!-- =================== SETTINGS PAGE =================== -->
+  <div class="page" id="page-settings">
+
+    <!-- Profile -->
+    <div class="profile-header">
+      <div class="avatar">👤</div>
+      <div>
+        <div class="profile-name">FTIAN Student</div>
+        <div class="profile-level" id="settingsLevel">Level 1 · Beginner</div>
+        <div style="margin-top:6px">
+          <span class="chip">🏫 FT Education</span>
+        </div>
+      </div>
+    </div>
+
+    <div class="section-header">
+      <span class="section-title">⚙️ Preferences</span>
+    </div>
+
+    <div class="toggle-row">
+      <div class="toggle-info">
+        <strong>🌙 Dark Mode</strong>
+        <span>Toggle light/dark theme</span>
+      </div>
+      <label class="toggle-switch">
+        <input type="checkbox" id="darkModeToggle" checked onchange="toggleTheme()"/>
+        <div class="toggle-track"></div>
+        <div class="toggle-thumb"></div>
+      </label>
+    </div>
+
+    <div class="section-header" style="margin-top:20px">
+      <span class="section-title">🔗 Quick Links</span>
+    </div>
+
+    <a class="settings-link" href="https://ft.education/" target="_blank" rel="noopener">
+      <div class="settings-link-icon" style="background:rgba(59,130,246,0.15)">🌐</div>
+      <div class="settings-link-info">
+        <strong>FT Education Website</strong>
+        <span>ft.education – Official site</span>
+      </div>
+      <span class="settings-link-arrow">›</span>
+    </a>
+    <a class="settings-link" href="https://www.facebook.com/share/g/19EmYgitwB/" target="_blank" rel="noopener">
+      <div class="settings-link-icon" style="background:rgba(24,119,242,0.15)">💬</div>
+      <div class="settings-link-info">
+        <strong>Discussion Group</strong>
+        <span>Facebook community group</span>
+      </div>
+      <span class="settings-link-arrow">›</span>
+    </a>
+    <a class="settings-link" href="https://t.me/fizielts" target="_blank" rel="noopener">
+      <div class="settings-link-icon" style="background:rgba(37,211,102,0.15)">📚</div>
+      <div class="settings-link-info">
+        <strong>PDF Community</strong>
+        <span>Telegram – Study PDFs</span>
+      </div>
+      <span class="settings-link-arrow">›</span>
+    </a>
+
+    <div class="section-header" style="margin-top:20px">
+      <span class="section-title">📊 Study Stats</span>
+    </div>
+    <div class="analytics-grid">
+      <div class="analytic-card">
+        <div class="analytic-num" style="color:var(--blue)" id="statTotalPomos">0</div>
+        <div class="analytic-label">Total Pomodoros</div>
+      </div>
+      <div class="analytic-card">
+        <div class="analytic-num" style="color:var(--purple)" id="statStreak">0</div>
+        <div class="analytic-label">Best Streak</div>
+      </div>
+      <div class="analytic-card">
+        <div class="analytic-num" style="color:var(--green)" id="statDaysStudied">0</div>
+        <div class="analytic-label">Days Studied</div>
+      </div>
+      <div class="analytic-card">
+        <div class="analytic-num" style="color:var(--orange)" id="statGoalsDone">0</div>
+        <div class="analytic-label">Goals Completed</div>
+      </div>
+    </div>
+
+    <div class="section-header" style="margin-top:20px">
+      <span class="section-title">⚠️ Data</span>
+    </div>
+    <div class="card" style="text-align:center;padding:20px">
+      <div style="font-size:0.85rem;color:var(--text3);margin-bottom:14px">Reset all progress, notes, and settings. This cannot be undone.</div>
+      <button class="small-btn" onclick="resetAllData()" style="background:rgba(239,68,68,0.15);border-color:rgba(239,68,68,0.3);color:#ef4444;font-size:0.82rem">🗑️ Reset All Data</button>
+    </div>
+
+  </div>
+
+</div><!-- end .app -->
+
+<!-- BOTTOM NAV -->
+<nav class="bottom-nav">
+  <div class="nav-item active" id="nav-home" onclick="showPage('home')">
+    <div class="nav-icon">🏠</div>
+    <div class="nav-label">Home</div>
+  </div>
+  <div class="nav-item" id="nav-classes" onclick="showPage('classes')">
+    <div class="nav-icon">🏫</div>
+    <div class="nav-label">Classes</div>
+  </div>
+  <div class="nav-item" id="nav-calendar" onclick="showPage('calendar')">
+    <div class="nav-icon">📅</div>
+    <div class="nav-label">Calendar</div>
+  </div>
+  <div class="nav-item" id="nav-progress" onclick="showPage('progress')">
+    <div class="nav-icon">📈</div>
+    <div class="nav-label">Progress</div>
+  </div>
+  <div class="nav-item" id="nav-tools" onclick="showPage('tools')">
+    <div class="nav-icon">🛠️</div>
+    <div class="nav-label">Tools</div>
+  </div>
+  <div class="nav-item" id="nav-ielts" onclick="showPage('ielts')">
+    <div class="nav-icon">🎓</div>
+    <div class="nav-label">IELTS</div>
+  </div>
+</nav>
+
+<script>
+/* ===== PARTICLES ===== */
+(function(){
+  const c=document.getElementById('particles');
+  for(let i=0;i<28;i++){
+    const p=document.createElement('div');
+    p.className='particle';
+    const size=Math.random()*3+1;
+    p.style.cssText=`
+      width:${size}px;height:${size}px;
+      left:${Math.random()*100}%;
+      animation-duration:${Math.random()*20+15}s;
+      animation-delay:${Math.random()*20}s;
+      opacity:${Math.random()*0.4+0.1};
+    `;
+    c.appendChild(p);
+  }
+})();
+
+/* ===== NAVIGATION ===== */
+const pages=['home','classes','calendar','progress','tools','ielts','settings'];
+function showPage(name){
+  pages.forEach(p=>{
+    const pg=document.getElementById('page-'+p);
+    const nav=document.getElementById('nav-'+p);
+    if(pg) pg.classList.toggle('active',p===name);
+    if(nav) nav.classList.toggle('active',p===name);
+  });
+  window.scrollTo({top:0,behavior:'smooth'});
+  if(name==='progress') setTimeout(updateProgress,100);
+  if(name==='calendar') renderCalendar();
+  if(name==='tools'){loadNotes();renderGoals();renderWeekBars();}
+  if(name==='settings') updateSettingsStats();
+}
+
+/* ===== CLOCK ===== */
+const DAYS=['Sunday','Monday','Tuesday','Wednesday','Thursday','Friday','Saturday'];
+const MONTHS=['January','February','March','April','May','June','July','August','September','October','November','December'];
+function updateClock(){
+  const now=new Date();
+  const h=String(now.getHours()).padStart(2,'0');
+  const m=String(now.getMinutes()).padStart(2,'0');
+  const s=String(now.getSeconds()).padStart(2,'0');
+  document.getElementById('clockH').textContent=h;
+  document.getElementById('clockM').textContent=m;
+  document.getElementById('clockS').textContent=s;
+  document.getElementById('clockDate').textContent=`${DAYS[now.getDay()]}, ${MONTHS[now.getMonth()]} ${now.getDate()}, ${now.getFullYear()}`;
+  document.getElementById('todayDay').textContent=DAYS[now.getDay()];
+  // greeting
+  const hr=now.getHours();
+  const greet=hr<12?'Good morning, FTIAN! 🌅':hr<17?'Good afternoon, FTIAN! ☀️':'Good evening, FTIAN! 🌙';
+  document.getElementById('greeting').textContent=greet;
+  updateTodayClasses(now.getDay());
+}
+setInterval(updateClock,1000);
+updateClock();
+
+/* ===== TODAY CLASSES ===== */
+const classSchedule={
+  1:[{name:'Biology',icon:'🧬',time:'7:15 PM',color:'var(--bio)',href:'https://www.facebook.com/share/g/1EkynB4sVV/'},{name:'Bangla',icon:'📘',time:'10:00 PM',color:'var(--bangla)',href:'https://www.facebook.com/share/g/1Tqpot2T1M/'}],
+  2:[],
+  3:[{name:'Biology',icon:'🧬',time:'7:15 PM',color:'var(--bio)',href:'https://www.facebook.com/share/g/1EkynB4sVV/'},{name:'Bangla',icon:'📘',time:'10:00 PM',color:'var(--bangla)',href:'https://www.facebook.com/share/g/1Tqpot2T1M/'}],
+  4:[{name:'Chemistry',icon:'🧪',time:'7:15 PM',color:'var(--chem)',href:'https://www.facebook.com/share/g/19MFkhfuLi/'}],
+  5:[{name:'Physics',icon:'⚛️',time:'10:00 AM',color:'var(--phy)',href:'https://www.facebook.com/share/g/1cTSFiN6o8/'}],
+  6:[{name:'Physics',icon:'⚛️',time:'10:00 AM',color:'var(--phy)',href:'https://www.facebook.com/share/g/1cTSFiN6o8/'},{name:'Chemistry',icon:'🧪',time:'7:15 PM',color:'var(--chem)',href:'https://www.facebook.com/share/g/19MFkhfuLi/'}],
+  0:[],
+};
+function updateTodayClasses(wd){
+  const classes=classSchedule[wd]||[];
+  document.getElementById('todayClassCount').textContent=classes.length;
+  const el=document.getElementById('todayClasses');
+  if(!classes.length){
+    el.innerHTML=`<div class="card" style="text-align:center;color:var(--text3);padding:24px"><div style="font-size:2rem;margin-bottom:8px">🎉</div><div style="font-weight:600">No classes today!</div><div style="font-size:0.82rem;margin-top:4px">Rest &amp; review your notes.</div></div>`;
+    return;
+  }
+  el.innerHTML=classes.map(c=>`
+    <div class="subject-card">
+      <div class="subject-icon" style="background:${c.color}22">${c.icon}</div>
+      <div class="subject-info">
+        <div class="subject-name">${c.name}</div>
+        <div class="subject-time">Today · ${c.time}</div>
+      </div>
+      <a class="btn ripple-btn" style="background:linear-gradient(135deg,${c.color},${c.color}bb)" href="${c.href}" target="_blank" rel="noopener">JOIN</a>
+    </div>`).join('');
+}
+
+/* ===== CALENDAR ===== */
+let calDate=new Date();
+function renderCalendar(){
+  const y=calDate.getFullYear(),mo=calDate.getMonth();
+  document.getElementById('calTitle').textContent=calDate.toLocaleString('en-US',{month:'long',year:'numeric'});
+  // Day headers
+  const dh=document.getElementById('calDayHeaders');
+  dh.innerHTML=['Mon','Tue','Wed','Thu','Fri','Sat','Sun'].map(d=>`<div class="cal-day-header">${d}</div>`).join('');
+  // Grid
+  const g=document.getElementById('calGrid');
+  g.innerHTML='';
+  const today=new Date();
+  let start=(new Date(y,mo,1).getDay()+6)%7;
+  for(let i=0;i<start;i++){
+    const e=document.createElement('div');e.className='cal-cell empty';g.appendChild(e);
+  }
+  const last=new Date(y,mo+1,0).getDate();
+  for(let day=1;day<=last;day++){
+    const c=document.createElement('div');c.className='cal-cell';c.textContent=day;
+    const wd=(new Date(y,mo,day).getDay()+6)%7; // 0=Mon
+    if(wd===0||wd===2)c.classList.add('bio');
+    if(wd===3)c.classList.add('chem');
+    if(wd===4)c.classList.add('phy');
+    if(wd===5){c.classList.add('phy');c.classList.add('chem');}
+    if(day===today.getDate()&&mo===today.getMonth()&&y===today.getFullYear())c.classList.add('today');
+    g.appendChild(c);
+  }
+  updateCountdown();
+}
+document.getElementById('calPrev').onclick=()=>{calDate.setMonth(calDate.getMonth()-1);renderCalendar()};
+document.getElementById('calNext').onclick=()=>{calDate.setMonth(calDate.getMonth()+1);renderCalendar()};
+renderCalendar();
+
+/* ===== PLANNER ===== */
+function savePlanner(){
+  const key='planner_'+new Date().toDateString();
+  localStorage.setItem(key,document.getElementById('dailyPlanner').value);
+  showToast('Daily plan saved! ✅');
+}
+function clearPlanner(){document.getElementById('dailyPlanner').value='';localStorage.removeItem('planner_'+new Date().toDateString());}
+(function(){
+  const key='planner_'+new Date().toDateString();
+  const saved=localStorage.getItem(key);
+  if(saved)document.getElementById('dailyPlanner').value=saved;
+  document.getElementById('plannerDate').textContent='Today: '+new Date().toLocaleDateString('en-US',{weekday:'long',year:'numeric',month:'long',day:'numeric'});
+})();
+
+/* ===== EXAM COUNTDOWN ===== */
+let examDate=localStorage.getItem('examDate')||null;
+if(examDate){
+  document.getElementById('examDateInput').value=examDate;
+  document.getElementById('examDateLabel').textContent=new Date(examDate).toLocaleDateString('en-US',{month:'long',day:'numeric',year:'numeric'});
+}
+function saveExamDate(){
+  const val=document.getElementById('examDateInput').value;
+  if(!val){showToast('Please pick a date first');return;}
+  examDate=val;localStorage.setItem('examDate',val);
+  document.getElementById('examDateLabel').textContent=new Date(val).toLocaleDateString('en-US',{month:'long',day:'numeric',year:'numeric'});
+  showToast('Exam date set! 🎯');updateCountdown();
+}
+function updateCountdown(){
+  if(!examDate){return;}
+  const target=new Date(examDate+' 00:00:00');
+  const now=new Date();
+  const diff=target-now;
+  if(diff<=0){
+    document.getElementById('cdDays').textContent='00';
+    document.getElementById('cdHours').textContent='00';
+    document.getElementById('cdMins').textContent='00';
+    document.getElementById('cdSecs').textContent='00';
+    return;
+  }
+  const d=Math.floor(diff/86400000);
+  const h=Math.floor((diff%86400000)/3600000);
+  const min=Math.floor((diff%3600000)/60000);
+  const s=Math.floor((diff%60000)/1000);
+  document.getElementById('cdDays').textContent=String(d).padStart(2,'0');
+  document.getElementById('cdHours').textContent=String(h).padStart(2,'0');
+  document.getElementById('cdMins').textContent=String(min).padStart(2,'0');
+  document.getElementById('cdSecs').textContent=String(s).padStart(2,'0');
+}
+setInterval(updateCountdown,1000);
+
+/* ===== PROGRESS TRACKER ===== */
+const subjects=[
+  {key:'Biology',icon:'🧬',color:'var(--bio)'},
+  {key:'Physics',icon:'⚛️',color:'var(--phy)'},
+  {key:'Chemistry',icon:'🧪',color:'var(--chem)'},
+  {key:'Bangla',icon:'📘',color:'var(--bangla)'},
+  {key:'IELTS',icon:'🎓',color:'var(--ielts)'}
+];
+function buildProgressRows(){
+  const cont=document.getElementById('subjectProgressContainer');
+  cont.innerHTML=subjects.map(s=>{
+    const v=+(localStorage.getItem('prog_'+s.key)||0);
+    return `<div class="subj-progress-row" id="prow_${s.key}">
+      <div class="subj-prog-header">
+        <div class="subj-dot" style="background:${s.color}"></div>
+        <span class="subj-prog-name">${s.icon} ${s.key}</span>
+        <span class="subj-prog-pct" id="ptxt_${s.key}">${v}%</span>
+      </div>
+      <div class="prog-track"><div class="prog-fill" id="pfill_${s.key}" style="width:${v}%;background:${s.color}"></div></div>
+      <input type="range" min="0" max="100" value="${v}" oninput="updateSubjProg('${s.key}',this.value)"/>
+    </div>`;
+  }).join('');
+}
+function updateSubjProg(key,v){
+  v=+v;
+  localStorage.setItem('prog_'+key,v);
+  document.getElementById('pfill_'+key).style.width=v+'%';
+  document.getElementById('ptxt_'+key).textContent=v+'%';
+  updateProgress();
+}
+function updateProgress(){
+  buildProgressRows();
+  const vals=subjects.map(s=>+(localStorage.getItem('prog_'+s.key)||0));
+  const avg=Math.round(vals.reduce((a,b)=>a+b,0)/subjects.length);
+  // ring
+  const ring=document.getElementById('mainRing');
+  if(ring){const off=440-(440*avg/100);ring.style.strokeDashoffset=off;}
+  document.getElementById('ringPct').textContent=avg+'%';
+  document.getElementById('homeOverall').textContent=avg+'%';
+  // XP & Level
+  const xp=avg*10;
+  document.getElementById('homeXP').textContent=xp+' XP';
+  const levels=[
+    {min:0,max:200,num:1,title:'Beginner'},
+    {min:200,max:400,num:2,title:'Learner'},
+    {min:400,max:600,num:3,title:'Explorer'},
+    {min:600,max:800,num:4,title:'Scholar'},
+    {min:800,max:950,num:5,title:'Expert'},
+    {min:950,max:1000,num:6,title:'Master'},
+  ];
+  const lvl=levels.find(l=>xp>=l.min&&xp<l.max)||levels[levels.length-1];
+  document.getElementById('levelNum').textContent=lvl.num;
+  document.getElementById('levelTitle').textContent=lvl.title;
+  document.getElementById('settingsLevel').textContent=`Level ${lvl.num} · ${lvl.title}`;
+  const pctInLevel=Math.round(((xp-lvl.min)/(lvl.max-lvl.min))*100);
+  document.getElementById('xpBar').style.width=pctInLevel+'%';
+  document.getElementById('xpText').textContent=`${xp} / ${lvl.max} XP`;
+  updateBadges(avg,xp);
+}
+function updateBadges(avg,xp){
+  const streak=+(localStorage.getItem('streak')||0);
+  const pomos=+(localStorage.getItem('totalPomos')||0);
+  const badges=[
+    {icon:'🌱',name:'First Step',earned:avg>=1,tip:'Start any subject'},
+    {icon:'📖',name:'Diligent',earned:avg>=25,tip:'25% overall'},
+    {icon:'🚀',name:'Launched',earned:avg>=50,tip:'50% overall'},
+    {icon:'⭐',name:'Star Student',earned:avg>=75,tip:'75% overall'},
+    {icon:'🏆',name:'Champion',earned:avg>=100,tip:'100% overall'},
+    {icon:'🔥',name:'On Fire',earned:streak>=7,tip:'7-day streak'},
+    {icon:'⏱️',name:'Focused',earned:pomos>=10,tip:'10 Pomodoros'},
+    {icon:'💯',name:'Perfect',earned:avg===100,tip:'All 100%'},
+    {icon:'🎓',name:'IELTS Hero',earned:+(localStorage.getItem('prog_IELTS')||0)>=80,tip:'IELTS 80%+'},
+  ];
+  const g=document.getElementById('badgesGrid');
+  if(g)g.innerHTML=badges.map(b=>`<div class="badge ${b.earned?'earned':'locked'}" title="${b.tip}">
+    <div class="badge-icon">${b.icon}</div>
+    <div class="badge-name">${b.name}</div>
+  </div>`).join('');
+}
+buildProgressRows();
+updateProgress();
+
+/* ===== STREAK ===== */
+function updateStreakDisplay(){
+  const s=+(localStorage.getItem('streak')||0);
+  const txt=s===0?'No streak yet – study today!':s===1?'1-day streak':'${s}-day streak';
+  const disp=s+'-day study streak';
+  document.getElementById('streakCount').textContent=disp;
+  const el2=document.getElementById('streakCount2');
+  if(el2)el2.textContent=disp;
+  document.getElementById('analyticStreak').textContent=s;
+  document.getElementById('statStreak').textContent=s;
+}
+function recordStudyDay(){
+  const today=new Date().toDateString();
+  const last=localStorage.getItem('lastStudyDay');
+  let streak=+(localStorage.getItem('streak')||0);
+  const yesterday=new Date();yesterday.setDate(yesterday.getDate()-1);
+  if(last===today){showToast('Already recorded today! Keep it up 🔥');return;}
+  if(last===yesterday.toDateString()){streak++;}else{streak=1;}
+  localStorage.setItem('streak',streak);
+  localStorage.setItem('lastStudyDay',today);
+  const days=+(localStorage.getItem('daysStudied')||0);
+  localStorage.setItem('daysStudied',days+1);
+  showToast('Study day recorded! 🔥 Streak: '+streak);
+  updateStreakDisplay();
+}
+updateStreakDisplay();
+
+/* ===== POMODORO ===== */
+let pomoRunning=false,pomoInterval=null;
+let pomoMins=25,pomoSecs=0,pomoSessionNum=1,pomoDone=0,pomoFocus=true;
+let totalPomos=+(localStorage.getItem('totalPomos')||0);
+function renderPomoDots(){
+  const d=document.getElementById('pomoDots');
+  if(!d)return;
+  d.innerHTML=[1,2,3,4].map(i=>`<div class="pomo-dot ${i<=pomoDone?'done':''}"></div>`).join('');
+}
+function updatePomoCircle(){
+  const totalS=(pomoFocus?pomoMins*60:pomoMins*60);
+  const elapsed=totalS-(pomoMins*60+pomoSecs);
+  const pct=elapsed/totalS;
+  const deg=pct*360;
+  document.getElementById('pomoCircle').style.background=`conic-gradient(var(--blue) ${deg}deg, var(--glass3) ${deg}deg)`;
+  document.getElementById('pomoDisplay').textContent=String(pomoMins).padStart(2,'0')+':'+String(pomoSecs).padStart(2,'0');
+  document.getElementById('pomoMode').textContent=pomoFocus?'Focus Time':'Break Time';
+  document.getElementById('pomoSession').textContent=pomoSessionNum;
+  document.getElementById('pomoCountHome').textContent=totalPomos;
+  document.getElementById('analyticPomos').textContent=totalPomos;
+  document.getElementById('statTotalPomos').textContent=totalPomos;
+  const h=Math.round(totalPomos*25/60*10)/10;
+  document.getElementById('analyticHours').textContent=h+'h';
+  renderPomoDots();
+}
+function togglePomo(){
+  if(pomoRunning){
+    clearInterval(pomoInterval);pomoRunning=false;
+    document.getElementById('pomoStartBtn').textContent='▶ Continue';
+  }else{
+    pomoRunning=true;
+    document.getElementById('pomoStartBtn').textContent='⏸ Pause';
+    pomoInterval=setInterval(()=>{
+      if(pomoSecs===0){
+        if(pomoMins===0){
+          clearInterval(pomoInterval);pomoRunning=false;
+          document.getElementById('pomoStartBtn').textContent='▶ Start';
+          if(pomoFocus){
+            totalPomos++;
+            localStorage.setItem('totalPomos',totalPomos);
+            pomoDone=pomoDone>=4?1:pomoDone+1;
+            pomoFocus=false;pomoMins=5;pomoSecs=0;
+            showToast('🎉 Focus session done! Take a 5-min break.');
+          }else{
+            pomoFocus=true;pomoMins=25;pomoSecs=0;
+            pomoSessionNum=pomoSessionNum>=4?1:pomoSessionNum+1;
+            showToast('Break over! Ready for next session 💪');
+          }
+          updatePomoCircle();return;
+        }
+        pomoMins--;pomoSecs=59;
+      }else{pomoSecs--;}
+      updatePomoCircle();
+    },1000);
+  }
+}
+function resetPomo(){
+  clearInterval(pomoInterval);pomoRunning=false;
+  pomoMins=25;pomoSecs=0;pomoFocus=true;
+  document.getElementById('pomoStartBtn').textContent='▶ Start';
+  updatePomoCircle();
+}
+function setPomoDuration(mins){
+  clearInterval(pomoInterval);pomoRunning=false;
+  pomoMins=mins;pomoSecs=0;
+  pomoFocus=mins>10;
+  document.getElementById('pomoStartBtn').textContent='▶ Start';
+  updatePomoCircle();
+}
+updatePomoCircle();
+
+/* ===== WEEK BARS ===== */
+function renderWeekBars(){
+  const bars=document.getElementById('weekBars');
+  if(!bars)return;
+  const weekData=JSON.parse(localStorage.getItem('weekPomos')||'[0,0,0,0,0,0,0]');
+  const max=Math.max(...weekData,1);
+  bars.innerHTML=weekData.map(v=>`<div class="mini-bar" style="height:${Math.max(8,(v/max)*48)}px" title="${v} pomodoros"></div>`).join('');
+}
+// Save weekly data on pomodoro completion (simplified)
+const _orig=togglePomo;
+
+/* ===== SMART NOTES ===== */
+function saveNotes(){
+  localStorage.setItem('smartNotes',document.getElementById('smartNotes').value);
+  document.getElementById('notesStatus').textContent='Saved ✅ – '+new Date().toLocaleTimeString();
+  showToast('Notes saved! 📝');
+}
+function copyNotes(){
+  navigator.clipboard.writeText(document.getElementById('smartNotes').value).then(()=>showToast('Copied to clipboard! 📋')).catch(()=>showToast('Copy failed – try manually'));
+}
+function clearNotes(){
+  if(confirm('Clear all notes? This cannot be undone.')){
+    document.getElementById('smartNotes').value='';
+    localStorage.removeItem('smartNotes');
+    document.getElementById('notesStatus').textContent='Cleared';
+    showToast('Notes cleared');
+  }
+}
+function loadNotes(){
+  const n=localStorage.getItem('smartNotes')||'';
+  document.getElementById('smartNotes').value=n;
+  document.getElementById('notesStatus').textContent=n?'Last saved: check history':'Unsaved changes';
+}
+document.getElementById('smartNotes').addEventListener('input',()=>{
+  document.getElementById('notesStatus').textContent='Unsaved changes ·';
+});
+
+/* ===== GOAL TRACKER ===== */
+let goals=JSON.parse(localStorage.getItem('goals')||'[]');
+function saveGoals(){localStorage.setItem('goals',JSON.stringify(goals));}
+function renderGoals(){
+  const el=document.getElementById('goalsList');
+  if(!el)return;
+  if(!goals.length){el.innerHTML='<div style="text-align:center;color:var(--text3);padding:16px;font-size:0.85rem">No goals yet. Add your first goal! 🎯</div>';
+    document.getElementById('analyticGoals').textContent='0%';return;}
+  el.innerHTML=goals.map((g,i)=>`
+    <div class="goal-item ${g.done?'done':''}" onclick="toggleGoal(${i})">
+      <div class="goal-check">${g.done?'✓':''}</div>
+      <div class="goal-text">${escHtml(g.text)}</div>
+      <button onclick="event.stopPropagation();deleteGoal(${i})" style="background:none;border:none;cursor:pointer;color:var(--text3);font-size:1rem;padding:4px">×</button>
+    </div>`).join('');
+  const done=goals.filter(g=>g.done).length;
+  const pct=goals.length?Math.round(done/goals.length*100):0;
+  document.getElementById('analyticGoals').textContent=pct+'%';
+  document.getElementById('statGoalsDone').textContent=done;
+}
+function toggleGoal(i){goals[i].done=!goals[i].done;saveGoals();renderGoals();}
+function deleteGoal(i){goals.splice(i,1);saveGoals();renderGoals();}
+function addGoal(){
+  const inp=document.getElementById('goalInput');
+  const t=inp.value.trim();
+  if(!t)return;
+  goals.push({text:t,done:false});
+  saveGoals();renderGoals();inp.value='';showToast('Goal added! 🎯');
+}
+function escHtml(s){return s.replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;');}
+renderGoals();
+
+/* ===== QUOTES ===== */
+const quotes=[
+  {text:'"Education is the passport to the future, for tomorrow belongs to those who prepare for it today."',author:'Malcolm X'},
+  {text:'"The beautiful thing about learning is that nobody can take it away from you."',author:'B.B. King'},
+  {text:'"Success is no accident. It is hard work, perseverance, learning, studying, sacrifice and most of all, love of what you are doing."',author:'Pelé'},
+  {text:'"The expert in anything was once a beginner."',author:'Helen Hayes'},
+  {text:'"An investment in knowledge pays the best interest."',author:'Benjamin Franklin'},
+  {text:'"Study hard, for the well is deep, and our brains are shallow."',author:'Richard Baxter'},
+  {text:'"The more that you read, the more things you will know. The more that you learn, the more places you\'ll go."',author:'Dr. Seuss'},
+  {text:'"It always seems impossible until it\'s done."',author:'Nelson Mandela'},
+  {text:'"Believe you can and you\'re halfway there."',author:'Theodore Roosevelt'},
+  {text:'"The secret of getting ahead is getting started."',author:'Mark Twain'},
+  {text:'"Push yourself, because no one else is going to do it for you."',author:'Unknown'},
+  {text:'"Great things never came from comfort zones."',author:'Unknown'},
+];
+let qIdx=+(localStorage.getItem('qIdx')||0)%quotes.length;
+function setQuote(idx){
+  const q=quotes[idx];
+  ['','2'].forEach(s=>{
+    const qt=document.getElementById('quoteText'+s);
+    const qa=document.getElementById('quoteAuthor'+s);
+    if(qt)qt.textContent=q.text;
+    if(qa)qa.textContent=q.author;
+  });
+}
+function refreshQuote(){
+  qIdx=(qIdx+1)%quotes.length;
+  localStorage.setItem('qIdx',qIdx);
+  setQuote(qIdx);
+  showToast('New quote! 💡');
+}
+setQuote(qIdx);
+
+/* ===== TOAST ===== */
+let toastTimer;
+function showToast(msg){
+  const t=document.getElementById('toast');
+  t.textContent=msg;t.classList.add('show');
+  clearTimeout(toastTimer);
+  toastTimer=setTimeout(()=>t.classList.remove('show'),2800);
+}
+
+/* ===== THEME ===== */
+const darkToggle=document.getElementById('darkModeToggle');
+const themeBtn=document.getElementById('themeToggleBtn');
+let isDark=localStorage.getItem('theme')!=='light';
+function applyTheme(){
+  document.body.classList.toggle('light-mode',!isDark);
+  darkToggle.checked=isDark;
+  themeBtn.textContent=isDark?'🌙':'☀️';
+}
+function toggleTheme(){isDark=!isDark;localStorage.setItem('theme',isDark?'dark':'light');applyTheme();}
+themeBtn.onclick=()=>toggleTheme();
+applyTheme();
+
+/* ===== RIPPLE ===== */
+document.addEventListener('click',function(e){
+  const btn=e.target.closest('.ripple-btn');
+  if(!btn)return;
+  const r=document.createElement('span');
+  r.className='ripple';
+  const rect=btn.getBoundingClientRect();
+  const size=Math.max(rect.width,rect.height)*2;
+  r.style.cssText=`width:${size}px;height:${size}px;left:${e.clientX-rect.left-size/2}px;top:${e.clientY-rect.top-size/2}px`;
+  btn.appendChild(r);
+  setTimeout(()=>r.remove(),700);
+});
+
+/* ===== SETTINGS STATS ===== */
+function updateSettingsStats(){
+  document.getElementById('statTotalPomos').textContent=localStorage.getItem('totalPomos')||0;
+  document.getElementById('statStreak').textContent=localStorage.getItem('streak')||0;
+  document.getElementById('statDaysStudied').textContent=localStorage.getItem('daysStudied')||0;
+  const done=JSON.parse(localStorage.getItem('goals')||'[]').filter(g=>g.done).length;
+  document.getElementById('statGoalsDone').textContent=done;
+}
+
+/* ===== RESET DATA ===== */
+function resetAllData(){
+  if(!confirm('Reset ALL data? This cannot be undone!'))return;
+  const keep=['theme','examDate'];
+  Object.keys(localStorage).forEach(k=>{if(!keep.includes(k))localStorage.removeItem(k);});
+  showToast('All data reset ♻️');
+  updateProgress();updateStreakDisplay();renderGoals();loadNotes();updatePomoCircle();
+  totalPomos=0;pomoSessionNum=1;pomoDone=0;
+}
+
+/* ===== PWA ===== */
+if('serviceWorker' in navigator){
+  window.addEventListener('load',()=>{
+    // lightweight SW registration placeholder
+    const swBlob=new Blob([`
+      self.addEventListener('install',e=>self.skipWaiting());
+      self.addEventListener('fetch',e=>{});
+    `],{type:'application/javascript'});
+    const swUrl=URL.createObjectURL(swBlob);
+    navigator.serviceWorker.register(swUrl).catch(()=>{});
+  });
+}
+
+/* ===== INIT ===== */
+updateSettingsStats();
+loadNotes();
+renderWeekBars();
+</script>
+</body>
+</html>
+
